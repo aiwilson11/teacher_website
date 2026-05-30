@@ -1,0 +1,1308 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>90 дней до первой автоматизации</title>
+  <style>
+    @font-face {
+      font-family: "ComfortaaCustom";
+      src: url("./comfortaa-bold-cyrillic.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #f3f1eb;
+      --paper: rgba(255,255,255,0.68);
+      --paper-strong: rgba(255,255,255,0.88);
+      --line: rgba(39, 52, 59, 0.12);
+      --text: #233038;
+      --muted: #65737b;
+      --shadow: 0 30px 80px rgba(44, 58, 67, 0.08);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --transition: 220ms ease;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(126, 141, 163, 0.14), transparent 28%),
+        radial-gradient(circle at 85% 12%, rgba(190, 203, 190, 0.18), transparent 22%),
+        linear-gradient(180deg, #f7f5ef 0%, #eeece6 100%);
+      font-family: "Georgia", "Times New Roman", serif;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.15;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px);
+      background-size: 22px 22px;
+      mask-image: radial-gradient(circle at center, black 25%, transparent 90%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 28px auto 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .floating-progress {
+      position: sticky;
+      top: 18px;
+      z-index: 15;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: auto;
+      padding: 12px 16px;
+      border: 1px solid rgba(35, 48, 56, 0.08);
+      background: rgba(255,255,255,0.76);
+      backdrop-filter: blur(18px);
+      border-radius: 999px;
+      box-shadow: 0 20px 50px rgba(44, 58, 67, 0.08);
+      float: right;
+    }
+
+    .floating-progress strong {
+      font-family: "ComfortaaCustom", "Trebuchet MS", sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .floating-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7395a0, #e98f63);
+      box-shadow: 0 0 0 6px rgba(115, 149, 160, 0.14);
+    }
+
+    .hero {
+      clear: both;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      margin-top: 10px;
+    }
+
+    .panel {
+      border: 1px solid rgba(35, 48, 56, 0.08);
+      background: var(--paper);
+      backdrop-filter: blur(22px);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-xl);
+    }
+
+    .hero-main {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+      min-height: 360px;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      inset: auto -60px -90px auto;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(233,143,99,0.25), transparent 68%);
+      pointer-events: none;
+    }
+
+    .eyebrow,
+    .mini-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(35, 48, 56, 0.08);
+      background: rgba(255,255,255,0.62);
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero h1,
+    .section-title,
+    .step-number,
+    .target-card h3 {
+      font-family: "ComfortaaCustom", "Trebuchet MS", sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(2rem, 4vw, 4.2rem);
+      line-height: 0.98;
+      max-width: 11ch;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 58ch;
+      font-size: 1.06rem;
+      line-height: 1.65;
+      color: #425058;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .metric {
+      padding: 16px 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.62);
+      border: 1px solid rgba(35, 48, 56, 0.07);
+    }
+
+    .metric span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .metric strong {
+      font-size: 1.35rem;
+      font-family: "ComfortaaCustom", "Trebuchet MS", sans-serif;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 22px;
+    }
+
+    .target-card,
+    .progress-card,
+    .focus-card,
+    .route-card,
+    .step-card {
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .target-card h3,
+    .progress-card h3,
+    .focus-card h3,
+    .route-card h3 {
+      margin: 14px 0 12px;
+      font-size: 1.2rem;
+    }
+
+    .target-card p,
+    .progress-card p,
+    .focus-card p,
+    .route-card p,
+    .step-card p,
+    .step-card li {
+      margin: 0;
+      color: #46545d;
+      line-height: 1.58;
+    }
+
+    .target-card ul,
+    .step-card ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: #46545d;
+    }
+
+    .target-card {
+      min-height: 169px;
+    }
+
+    .target-card.a::after,
+    .progress-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -24px -35px auto;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(123,135,153,0.18), transparent 70%);
+    }
+
+    .target-card.b::after,
+    .focus-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -22px -30px auto;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(226,123,87,0.18), transparent 72%);
+    }
+
+    .section {
+      margin-top: 24px;
+    }
+
+    .focus-layout {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .focus-card {
+      padding: 28px;
+      min-height: 100%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,252,248,0.9));
+    }
+
+    .focus-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .focus-title-wrap h2,
+    .route-card h2 {
+      margin: 10px 0 8px;
+      font-size: clamp(1.7rem, 2vw, 2.3rem);
+      line-height: 1.05;
+      font-family: "ComfortaaCustom", "Trebuchet MS", sans-serif;
+    }
+
+    .focus-action {
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .focus-action .action-box,
+    .resource-link,
+    .result-box,
+    .stage-strip,
+    .timeline-chip,
+    .filter-btn,
+    .reset-btn {
+      border-radius: 18px;
+      border: 1px solid rgba(35, 48, 56, 0.08);
+      background: rgba(255,255,255,0.72);
+    }
+
+    .action-box,
+    .result-box {
+      padding: 16px 18px;
+    }
+
+    .action-box strong,
+    .result-box strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-family: "ComfortaaCustom", "Trebuchet MS", sans-serif;
+    }
+
+    .focus-actions-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .quick-complete-btn {
+      background: linear-gradient(135deg, #d87d58, #c96a4a);
+      color: #fffaf4;
+      border-color: transparent;
+    }
+
+    .resource-link,
+    .ghost-link,
+    .reset-btn,
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+      cursor: pointer;
+    }
+
+    .resource-link {
+      background: #243138;
+      color: #fffaf4;
+      border-color: #243138;
+    }
+
+    .ghost-link:hover,
+    .reset-btn:hover,
+    .filter-btn:hover,
+    .resource-link:hover {
+      transform: translateY(-1px);
+    }
+
+    .route-card {
+      padding: 28px;
+    }
+
+    .progress-track {
+      height: 14px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(35, 48, 56, 0.08);
+      overflow: hidden;
+      margin: 16px 0 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #7b8799 0%, #9ea68b 35%, #caa470 68%, #de7f59 100%);
+      transition: width 380ms ease;
+    }
+
+    .route-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      margin: 10px 0 6px;
+      font-size: clamp(1.7rem, 2vw, 2.4rem);
+      line-height: 1.02;
+    }
+
+    .section-copy {
+      margin: 0;
+      color: var(--muted);
+      max-width: 52ch;
+      line-height: 1.6;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn,
+    .reset-btn {
+      color: #314049;
+      background: rgba(255,255,255,0.65);
+    }
+
+    .filter-btn.active {
+      background: #243138;
+      border-color: #243138;
+      color: #fffaf4;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .step-card {
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+    }
+
+    .step-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 60px rgba(44, 58, 67, 0.09);
+    }
+
+    .step-card.done {
+      opacity: 0.72;
+    }
+
+    .step-card.current {
+      outline: 1px solid rgba(35, 48, 56, 0.16);
+      box-shadow: 0 28px 70px rgba(44, 58, 67, 0.12);
+    }
+
+    .step-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(35, 48, 56, 0.08);
+      font-size: 1rem;
+      flex: 0 0 auto;
+    }
+
+    .step-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .timeline-chip,
+    .status-chip,
+    .type-chip,
+    .stage-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #334249;
+      background: rgba(255,255,255,0.54);
+      border: 1px solid rgba(35, 48, 56, 0.08);
+    }
+
+    .stage-chip {
+      background: rgba(35, 49, 56, 0.08);
+    }
+
+    .step-card h3 {
+      margin: 4px 0 0;
+      font-size: 1.3rem;
+      line-height: 1.15;
+    }
+
+    .step-visual {
+      position: relative;
+      height: 132px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.38), rgba(255,255,255,0.18));
+      border: 1px solid rgba(35, 48, 56, 0.12);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      isolation: isolate;
+      margin: 2px 0 4px;
+    }
+
+    .step-visual::before {
+      content: "";
+      position: absolute;
+      inset: auto auto -28px -18px;
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.44), transparent 72%);
+      z-index: 0;
+    }
+
+    .step-visual::after {
+      content: "";
+      position: absolute;
+      inset: 16px 16px auto auto;
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.12);
+      transform: rotate(18deg);
+      z-index: 0;
+    }
+
+    .step-visual svg {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      opacity: 1;
+    }
+
+    .step-visual .silhouette-fill {
+      fill: rgba(36, 49, 56, 0.22);
+      stroke: rgba(36, 49, 56, 0.88);
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .step-visual .silhouette-line {
+      fill: none;
+      stroke: rgba(36, 49, 56, 0.88);
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .step-main {
+      display: grid;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .step-block strong {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #55646d;
+      margin-bottom: 6px;
+      font-family: "ComfortaaCustom", "Trebuchet MS", sans-serif;
+    }
+
+    .step-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .step-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #243138;
+      font-weight: 600;
+    }
+
+    .checkbox-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.6);
+      border: 1px solid rgba(35, 48, 56, 0.08);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-wrap input {
+      width: 18px;
+      height: 18px;
+      accent-color: #243138;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      display: none;
+      padding: 26px;
+      border-radius: 28px;
+      border: 1px dashed rgba(35, 48, 56, 0.18);
+      color: var(--muted);
+      background: rgba(255,255,255,0.5);
+      text-align: center;
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .focus-layout,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .floating-progress {
+        float: none;
+        display: flex;
+        width: fit-content;
+        margin: 0 0 18px auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: min(100vw - 18px, 100%);
+        margin: 14px auto 38px;
+      }
+
+      .hero-main,
+      .target-card,
+      .progress-card,
+      .focus-card,
+      .route-card,
+      .step-card {
+        padding: 20px;
+        border-radius: 24px;
+      }
+
+      .section-head,
+      .focus-top,
+      .step-top,
+      .step-footer,
+      .route-meta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .filters,
+      .focus-actions-row {
+        width: 100%;
+      }
+
+      .resource-link,
+      .ghost-link,
+      .filter-btn,
+      .reset-btn {
+        width: 100%;
+      }
+
+      .step-visual {
+        height: 96px;
+        border-radius: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="floating-progress">
+      <span class="floating-dot"></span>
+      <strong id="floatingProgress">0 / 10 шагов</strong>
+    </div>
+
+    <section class="hero">
+      <article class="panel hero-main">
+        <div class="eyebrow">Личный roadmap · 90 дней</div>
+        <h1>От маркетплейсов к первой продаже автоматизации</h1>
+        <p class="lead">
+          Страница нужна не для мотивации, а для движения: открыть, быстро увидеть следующий шаг, перейти к материалу и отметить прогресс.
+        </p>
+
+        <div class="hero-grid">
+          <div class="metric">
+            <span>Срок</span>
+            <strong>3 месяца</strong>
+          </div>
+          <div class="metric">
+            <span>Фокус</span>
+            <strong>1 оффер</strong>
+          </div>
+          <div class="metric">
+            <span>Формат</span>
+            <strong>MVP + localStorage</strong>
+          </div>
+        </div>
+      </article>
+
+      <aside class="hero-side">
+        <article class="panel target-card a">
+          <div class="mini-label">Точка А</div>
+          <h3>Сильные продажи, ноль в автоматизациях</h3>
+          <ul>
+            <li>3 года опыта на маркетплейсах</li>
+            <li>почти нет базы по автоматизациям</li>
+            <li>нет практики сборки и продажи решений</li>
+          </ul>
+        </article>
+
+        <article class="panel target-card b">
+          <div class="mini-label">Точка Б</div>
+          <h3>Первая проданная автоматизация</h3>
+          <ul>
+            <li>понимаешь инструменты и сценарии</li>
+            <li>собираешь рабочее демо с помощью ИИ</li>
+            <li>доводишь путь до первого клиента</li>
+          </ul>
+        </article>
+      </aside>
+    </section>
+
+    <section class="section focus-layout">
+      <article class="panel focus-card">
+        <div class="focus-top">
+          <div class="focus-title-wrap">
+            <div class="mini-label">Что делать сейчас</div>
+            <h2 id="currentTitle">Начинай маршрут</h2>
+            <p id="currentSubtitle">Иди по шагам день за днем, без перегруза.</p>
+          </div>
+          <div class="mini-label" id="currentDeadline">День 1</div>
+        </div>
+
+        <div class="focus-action">
+          <div class="action-box">
+            <strong>Следующее действие</strong>
+            <span id="currentAction">Посмотри первое видео и выпиши 10 задач бизнеса, которые повторяются каждый день.</span>
+          </div>
+          <div class="result-box">
+            <strong>Что должно получиться</strong>
+            <span id="currentResult">Список из 10 задач, где автоматизация реально нужна.</span>
+          </div>
+        </div>
+
+        <div class="focus-actions-row">
+          <a class="resource-link" id="currentResource" href="#steps">Открыть материал</a>
+          <a class="ghost-link resource-link" id="scrollToCurrent" href="#steps" style="background: rgba(255,255,255,0.72); color: #243138; border-color: rgba(35, 48, 56, 0.08);">Перейти к шагу</a>
+          <button class="reset-btn quick-complete-btn" id="completeCurrent" type="button">Отметить текущий шаг</button>
+        </div>
+      </article>
+
+      <article class="panel route-card">
+        <div class="mini-label">Прогресс</div>
+        <h2>Маршрут из точки А в точку Б</h2>
+        <p>Чем дальше по этапам, тем насыщеннее цвет. Это не декор, а визуальное ощущение движения к первой продаже.</p>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="route-meta">
+          <span id="progressText">0 из 10 шагов выполнено</span>
+          <span id="daysText">День 1 из 90</span>
+          <span id="remainingText">Осталось 10 шагов</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="mini-label">Шаги</div>
+          <h2 class="section-title">Короткие действия, а не длинная теория</h2>
+          <p class="section-copy">У каждого шага есть одно ясное действие, конкретный результат и ссылка, куда идти дальше.</p>
+        </div>
+        <div class="filters" aria-label="Фильтр шагов">
+          <button class="filter-btn active" data-filter="all">Все</button>
+          <button class="filter-btn" data-filter="active">Активные</button>
+          <button class="filter-btn" data-filter="done">Выполненные</button>
+          <button class="reset-btn" id="resetProgress" type="button">Сбросить прогресс</button>
+        </div>
+      </div>
+
+      <div class="steps-grid" id="steps"></div>
+      <div class="empty-state" id="emptyState">По этому фильтру пока ничего нет.</div>
+      <p class="footer-note">Прогресс сохраняется прямо в браузере. Можно закрыть страницу и вернуться позже.</p>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "automation-roadmap-progress-v1";
+
+    const steps = [
+      {
+        id: 1,
+        title: "Понять, что вообще можно автоматизировать",
+        type: "изучить",
+        deadline: "День 1",
+        action: "Посмотри видео и выпиши 10 задач бизнеса, которые повторяются каждый день.",
+        result: "Есть список из 10 задач, где автоматизация реально нужна.",
+        resourceLabel: "YouTube: автоматизация бизнеса с нуля",
+        resource: "https://www.youtube.com/watch?v=nAcPcZO1pec",
+        stage: "Старт"
+      },
+      {
+        id: 2,
+        title: "Понять основные инструменты",
+        type: "изучить",
+        deadline: "День 2",
+        action: "Быстро пойми, для чего нужны n8n, Telegram, Google Sheets и OpenAI.",
+        result: "Есть ясность, чем и что ты будешь собирать.",
+        resourceLabel: "YouTube: n8n на русском",
+        resource: "https://www.youtube.com/playlist?list=PL2lsRzl0d_kBnwtotsIotbmXnLTBUDeXs",
+        stage: "Старт"
+      },
+      {
+        id: 3,
+        title: "Выбрать один стек",
+        type: "решить",
+        deadline: "День 3",
+        action: "Зафиксируй один стек: n8n + Telegram + Google Sheets + OpenAI.",
+        result: "Ты не распыляешься и идешь по одному понятному пути.",
+        resourceLabel: "YouTube: гайд по n8n для новичков",
+        resource: "https://www.youtube.com/watch?v=OUTSzM-UgZc",
+        stage: "Старт"
+      },
+      {
+        id: 4,
+        title: "Повторить простые сценарии",
+        type: "повторить",
+        deadline: "День 4",
+        action: "Собери 2–3 простые цепочки: заявка → таблица, сообщение → запись, AI → ответ.",
+        result: "Уже работают первые маленькие автоматизации.",
+        resourceLabel: "YouTube: Telegram + OpenAI + Google Sheets в n8n",
+        resource: "https://www.youtube.com/watch?v=nHTuj3cZBv4",
+        stage: "Практика"
+      },
+      {
+        id: 5,
+        title: "Выбрать первую услугу",
+        type: "выбрать",
+        deadline: "День 5",
+        action: "Выбери один простой оффер: заявки, автоответ, уведомления или обработка входящих.",
+        result: "Есть одна услуга, которую ты будешь показывать и продавать первой.",
+        resourceLabel: "YouTube: простые автоматизации для бизнеса",
+        resource: "https://www.youtube.com/watch?v=q4LKIZ6yyXQ",
+        stage: "Практика"
+      },
+      {
+        id: 6,
+        title: "Собрать первое демо",
+        type: "собрать",
+        deadline: "День 6",
+        action: "Собери одну рабочую автоматизацию под выбранный оффер и проверь путь от начала до конца.",
+        result: "Есть демо, которое уже можно показать клиенту.",
+        resourceLabel: "YouTube: рабочий сценарий в n8n",
+        resource: "https://www.youtube.com/watch?v=SlowvkU0Z3E",
+        stage: "Практика"
+      },
+      {
+        id: 7,
+        title: "Упаковать оффер",
+        type: "упаковать",
+        deadline: "День 7",
+        action: "Коротко опиши: что делает автоматизация, кому нужна и что человек получит.",
+        result: "Есть понятный оффер без лишней воды.",
+        resourceLabel: "YouTube: как составить оффер",
+        resource: "https://www.youtube.com/watch?v=ypzgyntaiZQ",
+        stage: "Упаковка"
+      },
+      {
+        id: 8,
+        title: "Сделать мини-кейс",
+        type: "оформить",
+        deadline: "День 8",
+        action: "Собери скрин, короткое описание и результат в один аккуратный кейс.",
+        result: "Есть материал, который удобно отправлять клиентам.",
+        resourceLabel: "YouTube: как создать кейс",
+        resource: "https://www.youtube.com/watch?v=T2MnU4YmYsI",
+        stage: "Упаковка"
+      },
+      {
+        id: 9,
+        title: "Начать искать клиента",
+        type: "продать",
+        deadline: "День 9",
+        action: "Сделай 20–30 касаний: отклики, сообщения и поиск бизнесов с понятной болью.",
+        result: "Пошли первые реальные диалоги.",
+        resourceLabel: "YouTube: как найти первого клиента",
+        resource: "https://www.youtube.com/watch?v=o02cdy13mX4",
+        stage: "Продажа"
+      },
+      {
+        id: 10,
+        title: "Закрыть первую оплату",
+        type: "сделка",
+        deadline: "День 10",
+        action: "Возьми один живой диалог, проведи короткий бриф и доведи его до оплаты.",
+        result: "Есть первый клиент и первая продажа автоматизации.",
+        resourceLabel: "YouTube: как проводить бриф клиента",
+        resource: "https://www.youtube.com/watch?v=Okm_tXMgINg",
+        stage: "Продажа"
+      }
+    ];
+
+    const stepPalette = [
+      ["#e8ebee", "#d6dee6"],
+      ["#e4e8e6", "#d6ddd7"],
+      ["#e7e5df", "#ddd7ce"],
+      ["#ece6dc", "#e2d7c3"],
+      ["#efe3d7", "#ebd0b4"],
+      ["#f2dece", "#edc19e"],
+      ["#f3d9c7", "#e8b28b"],
+      ["#f4d3bf", "#e59874"],
+      ["#f4ccb8", "#df8763"],
+      ["#f2c4b3", "#d97154"]
+    ];
+
+    const state = loadState();
+    let currentFilter = "all";
+
+    const stepsContainer = document.getElementById("steps");
+    const emptyState = document.getElementById("emptyState");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+    const floatingProgress = document.getElementById("floatingProgress");
+    const remainingText = document.getElementById("remainingText");
+    const daysText = document.getElementById("daysText");
+    const currentTitle = document.getElementById("currentTitle");
+    const currentSubtitle = document.getElementById("currentSubtitle");
+    const currentDeadline = document.getElementById("currentDeadline");
+    const currentAction = document.getElementById("currentAction");
+    const currentResult = document.getElementById("currentResult");
+    const currentResource = document.getElementById("currentResource");
+    const scrollToCurrent = document.getElementById("scrollToCurrent");
+    const completeCurrent = document.getElementById("completeCurrent");
+
+    function loadState() {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (!stored) {
+        return {
+          done: {},
+          startDate: new Date().toISOString()
+        };
+      }
+
+      try {
+        const parsed = JSON.parse(stored);
+        return {
+          done: parsed.done || {},
+          startDate: parsed.startDate || new Date().toISOString()
+        };
+      } catch {
+        return {
+          done: {},
+          startDate: new Date().toISOString()
+        };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getDoneCount() {
+      return steps.filter(step => state.done[step.id]).length;
+    }
+
+    function getCurrentStep() {
+      return steps.find(step => !state.done[step.id]) || null;
+    }
+
+    function getDayNumber() {
+      const start = new Date(state.startDate);
+      const now = new Date();
+      const diff = now.setHours(0,0,0,0) - start.setHours(0,0,0,0);
+      const day = Math.floor(diff / 86400000) + 1;
+      return Math.min(Math.max(day, 1), 90);
+    }
+
+    function getProgressStatus(doneCount) {
+      if (doneCount === steps.length) return "Маршрут закрыт — можно масштабировать второй кейс.";
+      if (doneCount >= 7) return "Ты уже в зоне упаковки и продажи.";
+      if (doneCount >= 4) return "База собрана, пора превращать ее в оффер.";
+      return "Сейчас главное — быстро собрать фундамент и не распыляться.";
+    }
+
+    function scrollToStep(stepId) {
+      currentFilter = "all";
+      render();
+
+      requestAnimationFrame(() => {
+        const card = document.getElementById(`step-${stepId}`);
+        if (!card) return;
+        card.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    function renderHeader() {
+      const doneCount = getDoneCount();
+      const remaining = steps.length - doneCount;
+      const percent = Math.round((doneCount / steps.length) * 100);
+      const dayNumber = getDayNumber();
+      const currentStep = getCurrentStep();
+
+      progressFill.style.width = `${percent}%`;
+      progressText.textContent = `${doneCount} из ${steps.length} шагов выполнено`;
+      floatingProgress.textContent = `${doneCount} / ${steps.length} шагов`;
+      remainingText.textContent = remaining === 0 ? "Все шаги закрыты" : `Осталось ${remaining} ${pluralize(remaining, ["шаг", "шага", "шагов"])}`;
+      daysText.textContent = `День ${dayNumber} из 90`;
+
+      if (!currentStep) {
+        currentTitle.textContent = "Маршрут завершен";
+        currentSubtitle.textContent = "Ты дошел до первой продажи. Теперь можно собрать второй оффер или усилить кейс.";
+        currentDeadline.textContent = "Финиш";
+        currentAction.textContent = "Подведи итоги, опиши результат и зафиксируй, что сработало лучше всего.";
+        currentResult.textContent = "Есть завершенный путь, опыт первой продажи и база для следующего этапа.";
+        currentResource.textContent = "Прокрутить маршрут";
+        currentResource.href = "#steps";
+        scrollToCurrent.href = "#step-1";
+        scrollToCurrent.dataset.targetStep = "1";
+        completeCurrent.disabled = true;
+        completeCurrent.style.opacity = "0.55";
+      } else {
+        currentTitle.textContent = currentStep.title;
+        currentSubtitle.textContent = getProgressStatus(doneCount);
+        currentDeadline.textContent = currentStep.deadline;
+        currentAction.textContent = currentStep.action;
+        currentResult.textContent = currentStep.result;
+        currentResource.textContent = currentStep.resourceLabel;
+        currentResource.href = currentStep.resource;
+        scrollToCurrent.href = "#step-1";
+        scrollToCurrent.dataset.targetStep = "1";
+        completeCurrent.disabled = false;
+        completeCurrent.style.opacity = "1";
+      }
+    }
+
+    function pluralize(value, forms) {
+      const mod10 = value % 10;
+      const mod100 = value % 100;
+      if (mod10 === 1 && mod100 !== 11) return forms[0];
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return forms[1];
+      return forms[2];
+    }
+
+    function getStepSilhouette(stepId) {
+      const silhouettes = {
+        1: `
+          <svg viewBox="0 0 240 132" aria-hidden="true">
+            <rect class="silhouette-fill" x="34" y="28" width="108" height="76" rx="20" />
+            <path class="silhouette-line" d="M58 54h46M58 70h56M58 86h38" />
+            <circle class="silhouette-fill" cx="170" cy="62" r="20" />
+            <path class="silhouette-line" d="M184 76l18 18" />
+          </svg>
+        `,
+        2: `
+          <svg viewBox="0 0 240 132" aria-hidden="true">
+            <rect class="silhouette-fill" x="30" y="44" width="42" height="42" rx="14" />
+            <rect class="silhouette-fill" x="100" y="24" width="42" height="42" rx="14" />
+            <rect class="silhouette-fill" x="168" y="56" width="42" height="42" rx="14" />
+            <path class="silhouette-line" d="M72 65h28M121 66v24M142 45h26M142 45l26 32" />
+          </svg>
+        `,
+        3: `
+          <svg viewBox="0 0 240 132" aria-hidden="true">
+            <path class="silhouette-fill" d="M120 24 48 52l72 28 72-28-72-28Z" />
+            <path class="silhouette-fill" d="M72 66v22l48 20 48-20V66" />
+            <path class="silhouette-line" d="M120 80v28M92 92h56" />
+          </svg>
+        `,
+        4: `
+          <svg viewBox="0 0 240 132" aria-hidden="true">
+            <rect class="silhouette-fill" x="28" y="52" width="44" height="26" rx="13" />
+            <rect class="silhouette-fill" x="98" y="26" width="44" height="26" rx="13" />
+            <rect class="silhouette-fill" x="98" y="80" width="44" height="26" rx="13" />
+            <rect class="silhouette-fill" x="168" y="52" width="44" height="26" rx="13" />
+            <path class="silhouette-line" d="M72 65h26M142 39h26M142 93h26M120 52v28" />
+          </svg>
+        `,
+        5: `
+          <svg viewBox="0 0 240 132" aria-hidden="true">
+            <path class="silhouette-fill" d="M40 84V44l74 18v4L40 84Z" />
+            <path class="silhouette-line" d="M114 62h32M114 72h22" />
+            <rect class="silhouette-fill" x="152" y="36" width="46" height="58" rx="16" />
+            <path class="silhouette-line" d="M168 52h14M168 66h18M168 80h10" />
+          </svg>
+        `,
+        6: `
+          <svg viewBox="0 0 240 132" aria-hidden="true">
+            <rect class="silhouette-fill" x="42" y="28" width="54" height="76" rx="16" />
+            <rect class="silhouette-fill" x="146" y="34" width="52" height="64" rx="18" />
+            <path class="silhouette-line" d="M96 66h20M126 66h20" />
+            <path class="silhouette-line" d="M116 58l10 8-10 8" />
+            <circle class="silhouette-line" cx="69" cy="88" r="4" />
+            <path class="silhouette-line" d="M162 56h20M162 70h20" />
+          </svg>
+        `,
+        7: `
+          <svg viewBox="0 0 240 132" aria-hidden="true">
+            <rect class="silhouette-fill" x="46" y="34" width="58" height="64" rx="16" />
+            <path class="silhouette-line" d="M60 52h30M60 66h18M60 80h24" />
+            <path class="silhouette-fill" d="M138 48h48l18 18-18 18h-48l14-18-14-18Z" />
+          </svg>
+        `,
+        8: `
+          <svg viewBox="0 0 240 132" aria-hidden="true">
+            <rect class="silhouette-fill" x="42" y="28" width="72" height="78" rx="18" />
+            <path class="silhouette-line" d="M58 52h40M58 68h28M58 84h34" />
+            <path class="silhouette-fill" d="M144 92V52l22-16 22 16v40Z" />
+            <path class="silhouette-line" d="M166 76V58" />
+          </svg>
+        `,
+        9: `
+          <svg viewBox="0 0 240 132" aria-hidden="true">
+            <circle class="silhouette-fill" cx="82" cy="56" r="18" />
+            <path class="silhouette-fill" d="M56 100c4-16 18-26 34-26s30 10 34 26" />
+            <circle class="silhouette-fill" cx="168" cy="58" r="16" />
+            <path class="silhouette-line" d="M180 70l16 16" />
+            <path class="silhouette-line" d="M144 92h36" />
+          </svg>
+        `,
+        10: `
+          <svg viewBox="0 0 240 132" aria-hidden="true">
+            <path class="silhouette-fill" d="M42 78h34l20 14 20-14h28" />
+            <path class="silhouette-fill" d="M198 54c0 20-18 32-38 46-20-14-38-26-38-46 0-12 10-20 22-20 8 0 14 4 16 10 2-6 8-10 16-10 12 0 22 8 22 20Z" />
+            <path class="silhouette-line" d="M74 64h14M172 52h0" />
+          </svg>
+        `
+      };
+
+      return silhouettes[stepId] || silhouettes[1];
+    }
+
+    function createStepCard(step, index, currentStepId) {
+      const card = document.createElement("article");
+      card.className = "panel step-card";
+      card.id = `step-${step.id}`;
+      const done = Boolean(state.done[step.id]);
+      if (done) card.classList.add("done");
+      if (currentStepId === step.id) card.classList.add("current");
+
+      const [toneA, toneB] = stepPalette[index] || stepPalette[stepPalette.length - 1];
+      card.style.background = `linear-gradient(180deg, ${toneA}, ${toneB})`;
+
+      card.innerHTML = `
+        <div class="step-top">
+          <div>
+            <div class="step-number">${String(step.id).padStart(2, "0")}</div>
+          </div>
+          <div class="step-tags">
+            <span class="timeline-chip">${step.deadline}</span>
+            <span class="stage-chip">${step.stage}</span>
+            <span class="type-chip">${step.type}</span>
+            <span class="status-chip">${done ? "сделано" : currentStepId === step.id ? "сейчас" : "в пути"}</span>
+          </div>
+        </div>
+
+        <div class="step-visual">${getStepSilhouette(step.id)}</div>
+
+        <div>
+          <h3>${step.title}</h3>
+        </div>
+
+        <div class="step-main">
+          <div class="step-block">
+            <strong>Что сделать</strong>
+            <p>${step.action}</p>
+          </div>
+          <div class="step-block">
+            <strong>Результат</strong>
+            <p>${step.result}</p>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <a class="step-link" href="${step.resource}" target="_blank" rel="noreferrer noopener">${step.resourceLabel} ↗</a>
+          <label class="checkbox-wrap">
+            <input type="checkbox" data-step-id="${step.id}" ${done ? "checked" : ""} />
+            <span>Выполнено</span>
+          </label>
+        </div>
+      `;
+
+      return card;
+    }
+
+    function renderSteps() {
+      const currentStep = getCurrentStep();
+      const filtered = steps.filter(step => {
+        const done = Boolean(state.done[step.id]);
+        if (currentFilter === "done") return done;
+        if (currentFilter === "active") return !done;
+        return true;
+      });
+
+      stepsContainer.innerHTML = "";
+      emptyState.style.display = filtered.length ? "none" : "block";
+
+      filtered.forEach(step => {
+        const index = steps.findIndex(item => item.id === step.id);
+        stepsContainer.appendChild(createStepCard(step, index, currentStep?.id));
+      });
+
+      document.querySelectorAll("input[data-step-id]").forEach(input => {
+        input.addEventListener("change", event => {
+          const id = Number(event.target.dataset.stepId);
+          state.done[id] = event.target.checked;
+          saveState();
+          render();
+        });
+      });
+    }
+
+    function render() {
+      renderHeader();
+      renderSteps();
+      updateFilterButtons();
+    }
+
+    function updateFilterButtons() {
+      document.querySelectorAll(".filter-btn").forEach(button => {
+        button.classList.toggle("active", button.dataset.filter === currentFilter);
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        currentFilter = button.dataset.filter;
+        render();
+      });
+    });
+
+    scrollToCurrent.addEventListener("click", event => {
+      event.preventDefault();
+      const stepId = Number(scrollToCurrent.dataset.targetStep || 1);
+      scrollToStep(stepId);
+    });
+
+    completeCurrent.addEventListener("click", () => {
+      const currentStep = getCurrentStep();
+      if (!currentStep) return;
+      state.done[currentStep.id] = true;
+      saveState();
+      render();
+    });
+
+    document.getElementById("resetProgress").addEventListener("click", () => {
+      const confirmed = window.confirm("Сбросить все отметки и начать маршрут заново?");
+      if (!confirmed) return;
+      state.done = {};
+      state.startDate = new Date().toISOString();
+      saveState();
+      currentFilter = "all";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
