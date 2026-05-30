@@ -652,6 +652,36 @@
       font-size: 0.95rem;
     }
 
+    .support-card {
+      display: grid;
+      grid-template-columns: 1.15fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 26px 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(252,246,241,0.92));
+    }
+
+    .support-card p {
+      margin: 10px 0 0;
+      color: #46545d;
+      line-height: 1.58;
+    }
+
+    .support-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 0 20px;
+      border-radius: 18px;
+      background: #243138;
+      color: #fffaf4;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 18px 36px rgba(36, 49, 56, 0.16);
+    }
+
     @media (max-width: 980px) {
       .hero,
       .focus-layout,
@@ -704,13 +734,19 @@
       .resource-link,
       .ghost-link,
       .filter-btn,
-      .reset-btn {
+      .reset-btn,
+      .support-link {
         width: 100%;
       }
 
       .step-visual {
         height: 96px;
         border-radius: 22px;
+      }
+
+      .support-card {
+        grid-template-columns: 1fr;
+        padding: 22px 20px;
       }
     }
   </style>
@@ -831,6 +867,17 @@
       <div class="steps-grid" id="steps"></div>
       <div class="empty-state" id="emptyState">По этому фильтру пока ничего нет.</div>
       <p class="footer-note">Прогресс сохраняется прямо в браузере. Можно закрыть страницу и вернуться позже.</p>
+    </section>
+
+    <section class="section">
+      <article class="panel support-card">
+        <div>
+          <div class="mini-label">Поддержка</div>
+          <h2 class="section-title">Нужна помощь по проекту или хочешь обсудить автоматизацию?</h2>
+          <p>Нажми на кнопку — откроется Telegram-чат с Кириллом. Можно написать по вопросам, идеям или разбору твоего кейса.</p>
+        </div>
+        <a class="support-link" href="https://t.me/k_kirilllosev" target="_blank" rel="noreferrer noopener">Написать в Telegram ↗</a>
+      </article>
     </section>
   </main>
 
